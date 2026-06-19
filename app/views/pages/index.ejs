@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Frete</title>
+</head>
+<body>
+
+    <h1>Calculadora de Frete</h1>
+
+    <% if (error) { %>
+        <p style="color: red; font-weight: bold;"><%= error %></p>
+    <% } %>
+
+    <form action="/calcular" method="POST">
+        
+        <label>Nome do produto:</label>
+        <input type="text" name="produto" value="<%= produto %>">
+
+        <label>Valor unitário:</label>
+        <input type="number" name="valorUnitario" value="<%= valorUnitario %>">
+
+        <label>Quantidade:</label>
+        <input type="number" name="quantidade" value="<%= quantidade %>">
+
+        <button type="submit">Calcular Frete</button>
+    </form>
+
+    <% if (Compra != null) { %>
+        <h2>Detalhes da Compra:</h2>
+        <p>Valor total do produto: R$ <%= valorTotal %></p>
+        <p>Valor do frete: R$ <%= frete %></p>
+        <p>Valor total da compra: R$ <%= Compra %></p>
+    <% } %>
+
+</body>
+</html>
